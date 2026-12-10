@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 쪽 기획서로 주제 발표하기 · 캡스톤디자인 · 3~4차시</title><style>:root{--accent:#245947}:root{--ink:#172d36;--line:#b4c4c8}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "맑은 고딕",system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}header,section{border:1px solid var(--line);border-radius:.8rem;background:white;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}a{color:var(--accent)}nav,.controls,.student{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}nav a,button{font:inherit;font-weight:650;background:white;color:var(--accent);border:1px solid var(--accent);border-radius:.45rem;padding:.4rem .7rem;cursor:pointer}button[type=submit]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.slide,.source{background:#f0f5f5;padding:1rem;margin:.55rem 0 1rem;border-left:4px solid var(--accent)}.source p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;margin:.3rem 0 .6rem}td,th{border:1px solid var(--line);padding:.18rem .4rem;text-align:left}caption{text-align:left;font-size:.88em}.student label{flex:1 1 6rem;min-width:0}label{display:block;font-weight:bold;margin:.6rem 0}label small{display:block;font-weight:normal}input,textarea{width:100%;max-width:100%;font:inherit;padding:.42rem;border:1px solid #80959a;border-radius:.35rem}textarea{display:block;min-height:4rem;resize:vertical}.paper{display:none}.sheet-list{padding-left:1.55rem}.sheet-list li{margin:.45rem 0}.course{font-weight:bold;color:var(--accent)}@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:white;font-size:9.5pt;line-height:1.3}main{padding:0}header,#slides,#assignment,button,.screen{display:none!important}#worksheet{border:0;margin:0;padding:0}.paper{display:block}.source{padding:2.5mm;margin:2mm 0 3mm;border:1px solid #8f9fa2}.source h3{font-size:10pt}h2{font-size:16pt}.sheet-list{margin:2mm 0}.sheet-list li{margin:1mm 0;break-inside:avoid}.sheet-list li:after{content:'';display:block;height:10mm;border-bottom:1px solid #819293}.source p{margin:1mm 0}td,th{padding:1mm}h3{margin:1mm 0}}
+#filled{display:none}@media print{body.filled-mode #worksheet{display:none}body.filled-mode #filled{display:block;border:0;padding:0}#filled dl{margin:0}#filled dt{font-weight:bold;color:var(--accent);border-bottom:1px solid #aaa;margin-top:2mm}#filled dd{margin:.8mm 0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}#filled p{margin-bottom:2mm}}</style></head>
+<body><main><header><a href="index.html">캡스톤디자인 홈</a>　<a href="team-start.html">앞 차시 기록</a><p class="course">캡스톤디자인 · 3~4차시</p><h1>한 쪽 기획서로 주제 발표하기</h1><p>팀의 문제 후보를 한 가지로 좁히고, 사용자와 성공 기준을 한 쪽 기획서에 담으세요. 발표 뒤 받은 질문으로 한 항목을 보완한 다음 학생별로 자기 기여를 기록해 제출합니다.</p>
+<nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><h3>3차시 · 사용자와 범위</h3><p>‘자재 창고 자동화’에서 누가 어떤 일로 시간을 잃는지 좁혀 보세요. 후보 두 개를 사용자 요구, 현재 재료, 가능한 기간으로 비교한 뒤 이번 제작에 포함할 일과 제외할 일을 정합니다.</p></article>
+<article class="slide"><h3>3차시 · 기획서 초안</h3><p>선정한 주제, 목표, 재료, 세 역할의 산출물, 제작·시험 일정을 한 쪽에 담으세요. 기대 효과는 시험할 값과 성공 기준으로 씁니다. 예를 들어 개선 전과 후를 같은 품목 찾기 과제로 비교할 수 있습니다.</p></article>
+<article class="slide"><h3>4차시 · 3분 발표와 2분 질문</h3><p>팀당 3분 안에 해결할 문제와 범위를 말하고 관찰 자료 하나를 가리켜 선택을 설명하세요. 청중은 ‘두 상황을 어떻게 같은 조건으로 시험할까?’처럼 계획에서 확인할 점을 질문합니다.</p></article>
+<article class="slide"><h3>4차시 · 피드백 반영</h3><p>짝 팀이나 교사의 질문을 적고 기획서에서 바꾼 문장을 수정 전후로 남기세요. 답을 보류했다면 이유와 확인할 계획을 적습니다. 팀원은 각자 만든 표·그림·실험 계획 등 자기 증거를 제출합니다.</p></article>
+<div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
+<section id="worksheet"><p class="course">캡스톤디자인 · 3~4차시</p><h2>팀 프로젝트 한 쪽 기획서</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p>
+<div class="source"><h3>가상 의뢰 · 조립대 부품 찾기</h3><p>와셔 두 종류의 포장이 비슷해 작업자 세 명이 지정된 부품을 찾는 데 각각 42초, 38초, 40초가 걸렸다. 같은 작업대에서는 빈 상자의 보급 요청이 늦다는 의견도 나왔다.</p><p><b>제작 여건</b>　빈 상자 2개, 종이 칸막이, 라벨지. 시제품 한 개를 준비하고 작업자 세 명에게 시험을 부탁할 수 있다. 팀이 조사한 다른 의뢰를 써도 된다.</p></div><ol class="sheet-list"><li><b>팀·주제와 사용자</b>　팀 이름, 프로젝트 주제, 사용자가 겪는 문제를 적으세요.</li>
+<li><b>후보 비교와 범위</b>　후보 둘을 비교한 근거와 선택한 주제에서 할 일·제외할 일을 적으세요.</li>
+<li><b>성공 기준과 시험</b>　기대 효과를 수치나 관찰 가능한 행동으로 정하고 같은 조건에서 어떻게 시험할지 쓰세요.</li>
+<li><b>재료·역할·일정</b>　필요한 재료, 3인 역할별 산출물, 제작·시험·발표 일정을 적으세요.</li>
+<li><b>발표 주장과 근거</b>　청중에게 전달할 핵심 한 문장과 그 근거가 되는 수치나 관찰을 적으세요.</li>
+<li><b>질문과 수정 전후</b>　실제 받은 질문 또는 수업 예시 질문을 구별해 적고, 기획서의 기존 문장과 수정한 문장을 쓰세요.</li>
+<li><b>나의 역할과 증거</b>　본인이 직접 맡은 일과 만든 표·그림·시험 항목에서 확인할 수 있는 증거를 적으세요.</li></ol><button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제</h2><p>팀의 문제 후보를 한 가지로 좁히고, 사용자와 성공 기준을 한 쪽 기획서에 담으세요. 발표 뒤 받은 질문으로 한 항목을 보완한 다음 학생별로 자기 기여를 기록해 제출합니다. 작성본을 인쇄하거나 파일을 내려받아 선생님께 전달하세요.</p>
+<form id="answer-form" data-tool="proposal" data-task="캡스톤디자인 · 3~4차시 · 팀 프로젝트 한 쪽 기획서">
+<div class="student"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="40"></label><label>이름<input required name="student" maxlength="40"></label></div>
+<label for="topic">팀·주제와 사용자<small>팀 이름, 프로젝트 주제, 사용자가 겪는 문제를 적으세요.</small></label><textarea id="topic" name="topic" data-label="팀·주제와 사용자" maxlength="180" required></textarea>
+<label for="scope">후보 비교와 범위<small>후보 둘을 비교한 근거와 선택한 주제에서 할 일·제외할 일을 적으세요.</small></label><textarea id="scope" name="scope" data-label="후보 비교와 범위" maxlength="180" required></textarea>
+<label for="goal">성공 기준과 시험<small>기대 효과를 수치나 관찰 가능한 행동으로 정하고 같은 조건에서 어떻게 시험할지 쓰세요.</small></label><textarea id="goal" name="goal" data-label="성공 기준과 시험" maxlength="180" required></textarea>
+<label for="plan">재료·역할·일정<small>필요한 재료, 3인 역할별 산출물, 제작·시험·발표 일정을 적으세요.</small></label><textarea id="plan" name="plan" data-label="재료·역할·일정" maxlength="180" required></textarea>
+<label for="claim">발표 주장과 근거<small>청중에게 전달할 핵심 한 문장과 그 근거가 되는 수치나 관찰을 적으세요.</small></label><textarea id="claim" name="claim" data-label="발표 주장과 근거" maxlength="180" required></textarea>
+<label for="revision">질문과 수정 전후<small>실제 받은 질문 또는 수업 예시 질문을 구별해 적고, 기획서의 기존 문장과 수정한 문장을 쓰세요.</small></label><textarea id="revision" name="revision" data-label="질문과 수정 전후" maxlength="180" required></textarea>
+<label for="own">나의 역할과 증거<small>본인이 직접 맡은 일과 만든 표·그림·시험 항목에서 확인할 수 있는 증거를 적으세요.</small></label><textarea id="own" name="own" data-label="나의 역할과 증거" maxlength="180" required></textarea>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section>
+<section id="filled"><h2>팀 프로젝트 한 쪽 기획서</h2><p></p><dl></dl></section></main><script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+let current=0;
+function show(index){
+  current=index;
+  slides.forEach((slide,i)=>slide.hidden=i!==current);
+  document.getElementById('previous').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('previous').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);
+const filled=document.getElementById('filled');
+document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
+document.getElementById('printFilled').onclick=()=>{
+  const form=document.getElementById('answer-form');
+  if(!form.reportValidity())return;
+  filled.querySelector('p').textContent=['cls','num','student'].map(name=>form.elements.namedItem(name).value.trim()).join(' · ');
+  const list=filled.querySelector('dl');list.replaceChildren();
+  for(const input of form.querySelectorAll('textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+    const label=document.createElement('dt'), answer=document.createElement('dd');
+    label.textContent=input.dataset.label;answer.textContent=input.value.trim();list.append(label,answer);
+  }
+  document.body.classList.add('filled-mode');window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled-mode'));
+const form=document.getElementById('answer-form');
+const status=document.getElementById('status');
+form.oninput=e=>{e.target.setCustomValidity('');status.textContent=''};
+let previousContent='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input,textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  }
+  const value=key=>form.elements.namedItem(key).value.trim();
+  const answer={type:'practice-answer-v1',tool:form.dataset.tool,cls:value('cls'),num:value('num'),name:value('student'),task:form.dataset.task,
+    answers:Array.from(form.querySelectorAll('textarea'),input=>input.dataset.label+' · '+input.value.trim())};
+  const content=JSON.stringify(answer);
+  if(content!==previousContent){id=crypto.randomUUID();previousContent=content}
+  answer.id=id;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=href;link.download=[answer.tool,answer.cls,answer.num,answer.name].join('_').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+  status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script></body></html>
