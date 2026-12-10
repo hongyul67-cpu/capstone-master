@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시제품 시험과 개선 · 캡스톤디자인</title><style>:root{--accent:#245947}:root{--ink:#172d36;--line:#b4c4c8}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "맑은 고딕",system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}header,section{border:1px solid var(--line);border-radius:.8rem;background:white;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}a{color:var(--accent)}nav,.controls,.student{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}nav a,button{font:inherit;font-weight:650;background:white;color:var(--accent);border:1px solid var(--accent);border-radius:.45rem;padding:.4rem .7rem;cursor:pointer}button[type=submit]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.slide,.source{background:#f0f5f5;padding:1rem;margin:.55rem 0 1rem;border-left:4px solid var(--accent)}.source p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;margin:.3rem 0 .6rem}td,th{border:1px solid var(--line);padding:.18rem .4rem;text-align:left}caption{text-align:left;font-size:.88em}.student label{flex:1 1 6rem;min-width:0}label{display:block;font-weight:bold;margin:.6rem 0}label small{display:block;font-weight:normal}input,textarea{width:100%;max-width:100%;font:inherit;padding:.42rem;border:1px solid #80959a;border-radius:.35rem}textarea{display:block;min-height:4rem;resize:vertical}.paper{display:none}.sheet-list{padding-left:1.55rem}.sheet-list li{margin:.45rem 0}.course{font-weight:bold;color:var(--accent)}@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:white;font-size:9.5pt;line-height:1.3}main{padding:0}header,#slides,#assignment,button,.screen{display:none!important}#worksheet{border:0;margin:0;padding:0}.paper{display:block}.source{padding:2.5mm;margin:2mm 0 3mm;border:1px solid #8f9fa2}.source h3{font-size:10pt}h2{font-size:16pt}.sheet-list{margin:2mm 0}.sheet-list li{margin:1mm 0;break-inside:avoid}.sheet-list li:after{content:'';display:block;height:10mm;border-bottom:1px solid #819293}.source p{margin:1mm 0}td,th{padding:1mm}h3{margin:1mm 0}}
+#filled{display:none}@media print{body.filled-mode #worksheet{display:none}body.filled-mode #filled{display:block;border:0;padding:0}#filled dl{margin:0}#filled dt{font-weight:bold;color:var(--accent);border-bottom:1px solid #aaa;margin-top:2mm}#filled dd{margin:.8mm 0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}#filled p{margin-bottom:2mm}}</style></head>
+<body><main><header><a href="index.html">캡스톤디자인 홈</a>　<a href="design-review.html">5~6차시 설계 검토</a><p class="course">캡스톤디자인 · 7~10차시 · 학기 7~10주</p><h1>시제품을 시험하고 개선하기</h1><p>작동한 조건과 실패한 조건을 찾아 수정안을 시험하세요. 결과가 나아졌는지와 합격 기준을 충족했는지를 각각 기록합니다.</p>
+<nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><h3>7차시 · 한 기능부터 기록하기</h3><p>설계 검토에서 정한 기준 하나를 꺼내세요. 상자 표시대라면 상자를 놓거나 뺄 때 표시가 어떻게 달라지는지 봅니다. 자기 모형은 사진·메모의 위치를, 가상 사례는 아래 시험표 번호를 기록하세요.</p></article>
+<article class="slide"><h3>8차시 · 바꿀 조건 한 가지 고르기</h3><p>처음 시험에서 실제로 본 증상과 생각나는 원인 후보를 구분하세요. 가이드 배치, 감지 위치, 상자 종류를 한꺼번에 바꾸면 무엇이 영향을 주었는지 판단하기 어렵습니다. 하나를 선택하고 같은 입력·횟수로 비교합니다.</p></article>
+<article class="slide"><h3>9차시 · 완성된 부분 시연하기</h3><p>작동하는 입력 한 가지와 아직 불안정한 입력 한 가지를 짝에게 보여 주세요. 본인이 본 장면과 짝이 관찰한 표시가 같은지 확인하세요. 가상 활동에서는 시험표의 한 행을 시연 장면으로 설명합니다.</p></article>
+<article class="slide"><h3>10차시 · 통합 시험과 인계</h3><p>기구와 표시 동작을 합친 상태에서 모든 입력을 시험하세요. 같은 입력의 수정 전후 횟수를 대조하고, 개선 정도와 합격 여부를 따로 말합니다. 다음 팀원이 재시험할 조건과 남길 증거를 정하세요.</p></article>
+<div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
+<section id="worksheet"><p class="course">캡스톤디자인 · 7~10차시</p><h2>시제품 시험표와 수정 이력</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p>
+<div class="source"><h3>상자 유무 표시대 · 가상 시험 기록 T1</h3><p>요구사항은 상자가 있으면 표시등이 켜지고, 없으면 꺼지는 것이다. <b>합격 기준</b>은 세 입력에서 각각 3회 모두 기대 표시가 나오는 것이다.</p>
+<table><caption>같은 상자·감지 위치·판정 모듈, 가이드만 변경. 각 칸은 1·2·3회 순서의 표시.</caption><thead><tr><th>입력 상태</th><th>초기 · 가이드 1개</th><th>수정 · 가이드 2개</th></tr></thead><tbody><tr><th>가운데 놓음</th><td>켜짐 · 켜짐 · 켜짐</td><td>켜짐 · 켜짐 · 켜짐</td></tr><tr><th>옆으로 놓음</th><td>꺼짐 · 켜짐 · 꺼짐</td><td>켜짐 · 꺼짐 · 켜짐</td></tr><tr><th>빈 작업대</th><td>꺼짐 · 꺼짐 · 꺼짐</td><td>꺼짐 · 꺼짐 · 꺼짐</td></tr></tbody></table><p><b>추가 메모 T2</b>　다른 크기 상자로 1회 시험했더니 켜졌다. T1과 입력 조건이 같은지 먼저 살펴보세요.</p></div><ol class="sheet-list"><li><b>초기 시도와 출처</b>　팀 시제품 또는 가상 사례인지 밝히고, 첫 시도의 입력·기대 동작·실제 증상과 사진 또는 기록 위치를 적으세요.</li>
+<li><b>원인 후보와 근거</b>　관찰한 사실과 원인 후보를 구분하세요. 후보 하나를 고른 이유와 아직 확인하지 못한 점은 무엇인가요?</li>
+<li><b>바꾼 조건과 유지한 조건</b>　수정한 한 가지, 같은 입력·반복 횟수와 합격 조건을 적으세요.</li>
+<li><b>수정 전후 시험</b>　같은 입력에서 수정 전후 표시를 횟수로 비교하고 실제 개선 정도를 쓰세요. 추가 메모의 자료를 합산할 수 있는지도 판단하세요.</li>
+<li><b>부분 시연과 중간 점검</b>　짝 또는 가상 관찰자의 입장에서 시연할 수 있는 기능과 아직 불안정한 기능을 기록하세요.</li>
+<li><b>통합 판정과 다음 시험</b>　기준과 대조해 통과·미통과를 판단하고, 다음 담당자가 어디에서 무엇을 재시험할지 적으세요.</li></ol><button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제</h2><p>팀 시제품의 시험 기록 또는 가상 시험표를 사용하세요. 자기 판단을 덧붙인 답안을 파일로 내려받아 선생님께 전달하세요.</p>
+<form id="answer-form" data-tool="prototype" data-task="캡스톤 7~10차시 · 시제품 시험표와 수정 이력"><div class="student"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="40"></label><label>이름<input required name="student" maxlength="40"></label></div>
+<label for="trial">초기 시도와 출처<small>팀 시제품 또는 가상 사례인지 밝히고, 첫 시도의 입력·기대 동작·실제 증상과 사진 또는 기록 위치를 적으세요.</small></label><textarea id="trial" name="trial" data-label="초기 시도와 출처" maxlength="180" required></textarea>
+<label for="cause">원인 후보와 근거<small>관찰한 사실과 원인 후보를 구분하세요. 후보 하나를 고른 이유와 아직 확인하지 못한 점은 무엇인가요?</small></label><textarea id="cause" name="cause" data-label="원인 후보와 근거" maxlength="180" required></textarea>
+<label for="control">바꾼 조건과 유지한 조건<small>수정한 한 가지, 같은 입력·반복 횟수와 합격 조건을 적으세요.</small></label><textarea id="control" name="control" data-label="바꾼 조건과 유지한 조건" maxlength="180" required></textarea>
+<label for="compare">수정 전후 시험<small>같은 입력에서 수정 전후 표시를 횟수로 비교하고 실제 개선 정도를 쓰세요. 추가 메모의 자료를 합산할 수 있는지도 판단하세요.</small></label><textarea id="compare" name="compare" data-label="수정 전후 시험" maxlength="180" required></textarea>
+<label for="show">부분 시연과 중간 점검<small>짝 또는 가상 관찰자의 입장에서 시연할 수 있는 기능과 아직 불안정한 기능을 기록하세요.</small></label><textarea id="show" name="show" data-label="부분 시연과 중간 점검" maxlength="180" required></textarea>
+<label for="handoff">통합 판정과 다음 시험<small>기준과 대조해 통과·미통과를 판단하고, 다음 담당자가 어디에서 무엇을 재시험할지 적으세요.</small></label><textarea id="handoff" name="handoff" data-label="통합 판정과 다음 시험" maxlength="180" required></textarea>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section>
+<section id="filled"><h2>시제품 시험표와 수정 이력</h2><p></p><dl></dl></section></main><script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+let current=0;
+function show(index){
+  current=index;
+  slides.forEach((slide,i)=>slide.hidden=i!==current);
+  document.getElementById('previous').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('previous').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);
+const filled=document.getElementById('filled');
+document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
+document.getElementById('printFilled').onclick=()=>{
+  const form=document.getElementById('answer-form');
+  if(!form.reportValidity())return;
+  filled.querySelector('p').textContent=['cls','num','student'].map(name=>form.elements.namedItem(name).value.trim()).join(' · ');
+  const list=filled.querySelector('dl');list.replaceChildren();
+  for(const input of form.querySelectorAll('textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+    const label=document.createElement('dt'), answer=document.createElement('dd');
+    label.textContent=input.dataset.label;answer.textContent=input.value.trim();list.append(label,answer);
+  }
+  document.body.classList.add('filled-mode');window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled-mode'));
+const form=document.getElementById('answer-form');
+const status=document.getElementById('status');
+form.oninput=e=>{e.target.setCustomValidity('');status.textContent=''};
+let previousContent='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input,textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  }
+  const value=key=>form.elements.namedItem(key).value.trim();
+  const answer={type:'practice-answer-v1',tool:form.dataset.tool,cls:value('cls'),num:value('num'),name:value('student'),task:form.dataset.task,
+    answers:Array.from(form.querySelectorAll('textarea'),input=>input.dataset.label+' · '+input.value.trim())};
+  const content=JSON.stringify(answer);
+  if(content!==previousContent){id=crypto.randomUUID();previousContent=content}
+  answer.id=id;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=href;link.download=[answer.tool,answer.cls,answer.num,answer.name].join('_').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+  status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script></body></html>
