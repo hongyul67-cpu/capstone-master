@@ -15,8 +15,8 @@
      같은 폴더 2번_캡스톤디자인_차시별운영안.docx
    지도안에 없는 수치는 넣지 않았다.
 
-   정답 이름표(ans:true · ansG) — 수업 슬라이드의 빈칸 {{ }} 이나 퀴즈 정답이 그림에 보이는 자리.
-   슬라이드는 FIG.svgOf(키,{labels:false}) 로 불러 ? 로 가린다.
+   정답 이름표(ans:true · ansG)는 별도 문제 화면에서 가릴 수 있는 자리다.
+   교사 수업과 연결 활동지는 그림의 이름표를 처음부터 모두 표시한다.
    ══════════════════════════════════════════════════════════════ */
 var FIGS = (function () {
   var F = window.FIG;
@@ -70,7 +70,7 @@ var FIGS = (function () {
         s += t(16, y + 14, m[0], { size: 15, b: 1, c: fin ? C.green : C.ink });
         s += box(bx + 1, y, bw - 2, 28, { fill: fin ? C.greenL : C.blueL, c: fin ? C.green : C.blue, w: 1.4, r: 6 });
       });
-      s += t(240, 300, '산출물은 AI 로 초안을 만든 뒤 팀이 직접 수정·보완한다', { a: 'm', size: 14, c: C.sub });
+      s += t(240, 300, 'AI로 문서 초안을 만든 경우 팀이 확인하고 직접 고친다', { a: 'm', size: 14, c: C.sub });
       return F.svg(480, 318, s);
     } },
 
@@ -97,7 +97,7 @@ var FIGS = (function () {
       s += t(300, 212, '실현 가능성', { a: 'm', size: 15, b: 1, ans: true });
       s += t(300, 234, '흥미도', { a: 'm', size: 15, b: 1, ans: true });
       s += t(300, 256, '차별성', { a: 'm', size: 15, b: 1, ans: true });
-      s += t(418, 196, '기획서 작성\n교사 승인 후', { a: 'm', size: 13, c: C.sub });
+      s += t(418, 196, '기획서 작성\n교사 검토', { a: 'm', size: 13, c: C.sub });
       return F.svg(480, 276, s);
     } },
 
@@ -122,7 +122,7 @@ var FIGS = (function () {
       s += t(410, 172, '한 문장으로\n표현', { a: 'm', size: 13, c: C.sub });
       s += box(20, 222, 440, 58, { fill: C.yellowL, c: C.orange, w: 1.4 });
       s += t(240, 238, '교사가 계속 묻는 기준', { a: 'm', size: 13, c: C.sub });
-      s += t(240, 262, '1학기 50분 수업 16회 안에 완성 가능한가?', { a: 'm', size: 15, b: 1, ans: true });
+      s += t(240, 262, '50분씩 15차시 안에 시연과 발표까지 할 수 있나?', { a: 'm', size: 15, b: 1, ans: true });
       return F.svg(480, 296, s);
     } },
 
@@ -143,7 +143,7 @@ var FIGS = (function () {
       s += t(240, 240, '문서/발표', { a: 'm', b: 1, c: C.green, ans: true });
       s += t(240, 276, '회의록 · 기획서\n발표 자료 · 일정 관리', { a: 'm', size: 13 });
       s += t(240, 326, '각자 「내가 AI 를 어떻게 쓸지」 1줄을 적는다', { a: 'm', size: 14, c: C.sub });
-      s += t(240, 350, '2인 팀 — 기계+문서 / 전자+문서 조합 권장', { a: 'm', size: 14, c: C.sub, ans: true });
+      s += t(240, 350, '2인 팀 예시 · 기계와 전자를 나눠 맡고 문서는 분담', { a: 'm', size: 14, c: C.sub, ans: true });
       return F.svg(480, 368, s);
     } },
 
@@ -162,7 +162,7 @@ var FIGS = (function () {
         if (must) s += t(x + 42, 36, '★ 필수', { a: 'm', size: 15, b: 1, c: C.orange });
       });
       s += box(12, 172, 456, 62, { fill: C.redL, c: C.red, w: 1.4 });
-      s += t(240, 190, '④ = 어떤 문제를 AI 로 풀었나 · AI 가 틀린 부분 · 어떻게 고쳤나', { a: 'm', size: 13 });
+      s += t(240, 190, '④ 해결할 문제 · AI 답의 검증 근거 · 팀의 최종 선택', { a: 'm', size: 13 });
       s += t(240, 216, '④ 가 빠지면 발표 점수 최대 30% 감점', { a: 'm', size: 15, b: 1, c: C.red, ans: true });
       return F.svg(480, 250, s);
     } },
@@ -244,13 +244,13 @@ var FIGS = (function () {
       s += box(170, 16, 140, 40, { fill: C.blueL, c: C.blue, label: '필요한 부품', size: 16 });
       s += arrow(240, 58, 240, 80, { head: 10 });
       s += diamond(240, 112, 170, 60);
-      s += t(240, 112, '학교에 있나?', { a: 'm', size: 15, b: 1, halo: false });
+      s += t(240, 112, '쓸 수 있나?', { a: 'm', size: 15, b: 1, halo: false });
       s += route([[155, 112], [79, 112], [79, 146]], { c: C.green, head: 10 });
       s += t(118, 98, '있다', { a: 'm', size: 14, c: C.green, b: 1 });
-      s += box(14, 148, 130, 50, { fill: C.greenL, c: C.green, label: '보유 → 사용', size: 15 });
+      s += box(14, 148, 130, 50, { fill: C.greenL, c: C.green, label: '보유·상태 확인', size: 15 });
       s += route([[325, 112], [401, 112], [401, 146]], { c: C.orange, head: 10 });
       s += t(362, 98, '없다', { a: 'm', size: 14, c: C.orange, b: 1 });
-      s += box(336, 148, 130, 50, { fill: C.orangeL, c: C.orange, label: '구매 필요', size: 15 });
+      s += box(336, 148, 130, 50, { fill: C.orangeL, c: C.orange, label: '구매 검토', size: 15 });
       s += arrow(401, 200, 401, 226, { head: 10, c: C.orange });
       s += box(336, 228, 130, 50, { fill: C.redL, c: C.red });
       s += t(401, 253, '교사 사전 승인', { a: 'm', size: 15, b: 1, c: C.red, ans: true });
@@ -270,8 +270,8 @@ var FIGS = (function () {
       s += box(X[0], 60, 106, 62, { fill: C.yellowL, c: C.orange });
       s += t(X[0] + 53, 80, '막힌 것', { a: 'm', size: 15, b: 1, ans: true }) + t(X[0] + 53, 104, '칠판에 키워드', { a: 'm', size: 13, ans: true });
       s += box(X[1], 60, 106, 62, { fill: C.grayL });
-      s += t(X[1] + 53, 80, 'AI 에 질문', { a: 'm', size: 15, b: 1 }) + t(X[1] + 53, 104, '에러 그대로', { a: 'm', size: 13 });
-      s += box(X[2], 60, 106, 62, { fill: C.blueL, c: C.blue, label: '적용 ·\n테스트', size: 15 });
+      s += t(X[1] + 53, 80, 'AI 에 질문', { a: 'm', size: 15, b: 1 }) + t(X[1] + 53, 104, '식별 정보 제거', { a: 'm', size: 13 });
+      s += box(X[2], 60, 106, 62, { fill: C.blueL, c: C.blue, label: '검토 후\n시험', size: 15 });
       s += box(X[3], 60, 106, 62, { fill: C.greenL, c: C.green });
       s += t(X[3] + 53, 80, '해결', { a: 'm', size: 15, b: 1, c: C.green }) + t(X[3] + 53, 104, 'AI 활용 로그', { a: 'm', size: 13 });
       for (var i = 0; i < 3; i++) s += F.num(X[i] + 12, 60, String(i + 1), { r: 11, size: 13 });
@@ -328,7 +328,7 @@ var FIGS = (function () {
     } },
 
   'final-video': { cards: ['10차시'],
-    cap: '최종 작동 영상 — 작동하는 부분을 최대한 담고, 팀명·주제·날짜 자막을 넣는다',
+    cap: '최종 작동 영상 — 확인한 동작을 담고 팀명·주제·날짜 자막을 권장한다',
     draw: function () {
       var s = '';
       s += box(16, 40, 300, 170, { fill: C.grayL, c: C.ink, w: 2, r: 6 });
@@ -378,9 +378,9 @@ var FIGS = (function () {
     cap: 'AI 활용 로그 다섯 칸 = 12차시 「AI 활용 과정」 슬라이드 다섯 칸',
     draw: function () {
       var R = [['어떤 문제가 있었나', '예) 서보가 불규칙하게 떨림'],
-               ['어떤 프롬프트를 썼나', 'AI 에게 넣은 문장 그대로'],
+               ['어떤 프롬프트를 썼나', '식별 정보를 뺀 질문 원문'],
                ['AI 답변 요약', '핵심만 두세 줄'],
-               ['AI 가 틀린 부분은?', '없으면 「없음 — 데이터시트로 확인」'],
+               ['AI 가 틀린 부분은?', '오류 여부와 대조한 자료'],
                ['최종 어떻게 해결했나', '우리가 실제로 한 조치']];
       var s = '';
       R.forEach(function (r, i) {
@@ -391,7 +391,7 @@ var FIGS = (function () {
         s += t(54, y + 19, r[0], { size: 16, b: 1, ans: bad });
         s += t(456, y + 19, r[1], { a: 'e', size: 13, c: C.sub });
       });
-      s += t(240, 262, '④ 가 비어 있으면 AI 답을 검증하지 않은 것이다', { a: 'm', size: 14, b: 1, c: C.red, ans: true });
+      s += t(240, 262, '④ 오류가 없어도 대조한 자료와 결과를 쓴다', { a: 'm', size: 14, b: 1, c: C.red, ans: true });
       return F.svg(480, 282, s);
     } },
 
@@ -404,7 +404,7 @@ var FIGS = (function () {
         s += box(x, y, 104, 104, { fill: '#fff', c: C.ink, w: 1.4, r: 5 });
       }
       for (var k = 0; k < 4; k++) s += line(64, 122 + k * 16, 140, 122 + k * 16, { c: C.grayM, w: 2.4 });
-      s += t(84, 34, '차시마다 한 건씩', { a: 'm', size: 14, b: 1 });
+      s += t(84, 34, '활용한 차시에 기록', { a: 'm', size: 14, b: 1 });
       s += t(84, 222, '문제해결 세션마다\n로그 기재', { a: 'm', size: 13, c: C.sub });
       s += arrow(166, 130, 196, 130, { head: 10 });
       s += box(200, 96, 110, 68, { fill: C.yellowL, c: C.orange });

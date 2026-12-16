@@ -108,7 +108,31 @@
   .figbox .fig-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),560px))}
   .sessbd .figbox{margin:12px 0 4px}
 
+  .lessonActions{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:10px 0}
+  .lessonActions summary{cursor:pointer;font-weight:700;color:var(--pri);padding:7px 0}
+  .lessonActions details[open]{flex:1 0 100%;min-width:0}
+  .lessonActions details p{margin:6px 0}
+  .lessonActions a{display:block;overflow-wrap:anywhere;padding:6px}
+  #view .card,#view .logitem,#view .sess{min-width:0;overflow-wrap:anywhere}
+  #view select,#view input,#view textarea{max-width:100%;min-width:0}
+  .printValue{display:none}
+  #view input[aria-invalid="true"]{border-color:#bd2330;background:#fff4f4}
   @media print{
+    #view:is(.team,.ailog,.peer) .card:has(.figbox){display:none}
+    #view:is(.team,.ailog,.peer) .card, #view .logitem{padding:7px 10px;margin:4px 0;font-size:10pt}
+    #view:is(.team,.ailog,.peer) .muted{font-size:9pt;line-height:1.3}
+    #view:is(.team,.ailog,.peer) h3{margin:0 0 4px;font-size:12pt}
+    #view:is(.team,.ailog,.peer) .fld{display:grid;grid-template-columns:35% 1fr;gap:6px;align-items:start;margin:3px 0;line-height:1.35}
+    #view:is(.team,.ailog,.peer) .fld>span{margin:0;padding:1px 4px;font-size:10pt}
+    @page{size:A4 portrait;margin:12mm}
+    #view .fld :is(input,select,textarea){display:none!important}
+    #view .printValue{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11pt;font-weight:500;border-bottom:1px solid #999;margin-top:4px}
+    .rate button:not(.on){display:none}
+    .rate button.on{border:2px solid black;color:black}
+    #view.score .card:not(.scorecard){display:none}
+    #view.score .scorecard{display:block!important}
+    #view .fld{break-inside:avoid}
+    #view :is(#tmSub,#lgSub,#prSub){display:none!important}
     .tabs,.btn,#rb-btn,#fxSnd,#bb-btn,.tr-btn,#rk-badge,.noprint{display:none!important}
     body{background:#fff}
     .wrap{max-width:none;padding:0}
@@ -149,19 +173,19 @@ span.gi-veil{display:inline-block}
     <button class="tab"    data-view="score">📊 평가 기준</button>
   </div>
 
+  <div class="lessonActions noprint">
+    <button type="button" id="openBoard" class="btn btn-primary">수업 슬라이드 26장</button>
+    <details><summary>단계별 실습 6개</summary>
   <p class="noprint"><a href="team-start.html">1~2차시 · 문제 후보와 팀 역할 찾기</a></p>
   <p class="noprint"><a href="proposal.html">3~4차시 · 한 쪽 기획서로 주제 발표하기</a></p>
   <p class="noprint"><a href="design-review.html">5~6차시 · 설계도를 검토하고 시험 기준 정하기</a></p>
   <p class="noprint"><a href="prototype-test.html">7~10차시 · 시제품을 시험하고 개선하기</a></p>
   <p class="noprint"><a href="ai-evidence.html">11~12차시 · AI 제안을 검토하고 발표 근거 고르기</a></p>
   <p class="noprint"><a href="final-share.html">13~15차시 · 최종 결과를 발표하고 인계하기</a></p>
-  <div id="view"></div>
-
-  <div style="text-align:center;margin-top:12px">
-    <button type="button" id="openBoard" class="noprint"
-      style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;padding:6px;font-family:inherit">
-      📽️ 수업 슬라이드 열기 (선생님용) →</button>
+    </details>
   </div>
+  <div id="saveIssue" class="warnbox noprint" role="alert" hidden></div>
+  <div id="view"></div>
 </div>
 
 <script>
@@ -318,7 +342,7 @@ const SESSIONS = [
       t:['AI 탐색 결과 팀별 간단 공유','‘실현 가능성 / 흥미도 / 차별성’ 3기준 재안내','비현실적 주제 사전 경고 예시 제시'],
       s:['AI 탐색 로그 꺼내기','3기준 점수 재확인'] },
     { k:'전개① 팀 논의', m:'15분',
-      t:['순회하며 주제 현실성 피드백','‘1학기 50분 수업 16회 안에 완성 가능한가?’ 기준 강조','주제 좁히기: 상위 2개 → 최종 1개'],
+      t:['순회하며 주제 현실성 피드백','‘이번 학기 실제 수업 시간 안에 완성 가능한가?’ 기준 강조','주제 좁히기: 상위 2개 → 최종 1개'],
       s:['상위 2개 후보 팀 토의','각 후보 장단점 정리','최종 주제 1개 확정 및 한 문장 표현'] },
     { k:'전개② 기획서 AI 초안', m:'25분',
       t:['기획서 필수 항목 안내: 주제·목표·재료·역할분담·월별 일정·기대 효과',
@@ -572,7 +596,7 @@ const SESSIONS = [
 /* ── AI 활용 로그 한 건에 채우는 5칸 (12차시 ‘AI 활용 과정’ 슬라이드 ①~⑤ 와 같은 구조) ── */
 const LOGF = [
   { k:'problem', t:'① 어떤 문제가 있었나', ph:'예) 서보가 불규칙하게 떨림' },
-  { k:'prompt',  t:'② 어떤 프롬프트를 썼나', ph:'AI에게 실제로 넣은 문장을 그대로' },
+  { k:'prompt',  t:'② 어떤 프롬프트를 썼나', ph:'개인정보와 경로를 지우고 실제 질문을 기록' },
   { k:'answer',  t:'③ AI 답변 요약',        ph:'핵심만 두세 줄' },
   { k:'bad',     t:'④ AI가 틀린 부분은?',   ph:'없었으면 ‘없음 — 데이터시트로 확인함’ 처럼' },
   { k:'fix',     t:'⑤ 최종 어떻게 해결했나', ph:'우리가 실제로 한 조치' },
@@ -586,7 +610,26 @@ const CFG = { storeKey:'capstone-master_v1', tool:'캡스톤디자인 진행판'
 const $  = s => document.querySelector(s);
 const el = h => { const d=document.createElement('div'); d.innerHTML=h.trim(); return d.firstElementChild; };
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => {
+  const now=new Date();
+  return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+};
+window.addEventListener('beforeprint',()=>{
+  document.querySelectorAll('#view .printValue').forEach(node=>node.remove());
+  document.querySelectorAll('#view .fld :is(input,textarea,select)').forEach(field=>{
+    const copy=document.createElement('span');
+    copy.className='printValue';
+    copy.textContent=field.getAttribute('aria-invalid')==='true'?'배점 확인':field.value.trim()||'—';
+    field.after(copy);
+  });
+});
+window.addEventListener('afterprint',()=>document.querySelectorAll('#view .printValue').forEach(node=>node.remove()));
+let readFailed=false;
+function storeWarning(){
+  const box=document.getElementById('saveIssue');
+  box.hidden=false;
+  box.textContent='이 기기에서 기록을 읽거나 저장할 수 없습니다. 창을 닫기 전에 작성 내용을 복사하거나 인쇄하세요.';
+}
 
 const ST = load();
 function load(){
@@ -595,9 +638,13 @@ function load(){
                                                      {name:'',role:ROLES[2].key,ai:''} ] },
                  done:{}, logs:[], peers:[], teacher:{}, open:{} };
   try{ return Object.assign(base, JSON.parse(localStorage.getItem(CFG.storeKey)||'{}')); }
-  catch(e){ return base; }
+  catch(e){ readFailed=true; storeWarning(); return base; }
 }
-function save(){ try{ localStorage.setItem(CFG.storeKey, JSON.stringify(ST)); }catch(e){} }
+function save(){
+  if(readFailed)return;
+  try{localStorage.setItem(CFG.storeKey,JSON.stringify(ST)); document.getElementById('saveIssue').hidden=true;}
+  catch(e){storeWarning();}
+}
 
 /* 산출물 체크 상태 — done['3'] = [true,false] */
 function outState(s){
@@ -625,7 +672,7 @@ function checkMilestone(g){
     try{ if(window.FX) FX.banner({ title:m.name+' 완료!', sub:'산출물 '+p.t+'개를 모두 채웠습니다', stars:3 }); }catch(e){}
     try{ if(window.RankKit) RankKit.award(100, '캡스톤디자인 — '+m.name+' 산출물'); }catch(e){}
   }
-  if(p.pct<100 && ST.open[key]){ delete ST.open[key]; save(); }
+  // 이미 획득한 단계 보상은 체크 해제 후에도 유지한다.
 }
 
 /* ── 화면 전환 ── */
@@ -641,7 +688,7 @@ function go(view){
   document.querySelector('[data-view="'+view+'"]').click();
 }
 function render(view){
-  const v = $('#view'); v.innerHTML='';
+  const v = $('#view'); v.className=view; v.innerHTML='';
   if(view==='guide') renderGuide(v);
   if(view==='board') renderBoard(v);
   if(view==='team')  renderTeam(v);
@@ -814,7 +861,7 @@ function renderTeam(v){
 
   const c = el('<div class="card"></div>');
   c.appendChild(fld('팀명', 'text', ST.team.name, v2=>{ ST.team.name=v2; save(); paintTeamRate(); }));
-  c.appendChild(fld('프로젝트 주제 (정해졌으면)', 'text', ST.team.topic, v2=>{ ST.team.topic=v2; save(); paintTeamRate(); }));
+  c.appendChild(fld('프로젝트 주제 (선택)', 'text', ST.team.topic, v2=>{ ST.team.topic=v2; save(); paintTeamRate(); }));
   v.appendChild(c);
 
   ST.team.members.forEach((m,i)=>{
@@ -858,10 +905,9 @@ function whenRC(fn, tries){
   setTimeout(()=>whenRC(fn,(tries||0)+1), 120);
 }
 function teamRate(){
-  let need = 2, ok = 0;                       // 팀명 · 주제
+  let need = 1, ok = 0;                       // 팀명 필수, 주제 선택
   const f = x => !!(x||'').trim();
   if(f(ST.team.name)) ok++;
-  if(f(ST.team.topic)) ok++;
   ST.team.members.forEach(m=>{ need += 2; if(f(m.name)) ok++; if(f(m.ai)) ok++; });
   return { ok, need, pct: Math.round(ok/need*100) };
 }
@@ -879,7 +925,6 @@ function mountTeamSubmit(){
     const f = x => (x||'').trim();
     const miss = [];
     if(!f(ST.team.name)) miss.push('팀명');
-    if(!f(ST.team.topic)) miss.push('프로젝트 주제');
     ST.team.members.forEach((m,i)=>{
       if(!f(m.name)) miss.push('팀원'+(i+1)+' 이름');
       if(!f(m.ai))   miss.push('팀원'+(i+1)+' AI 활용 계획');
@@ -904,13 +949,18 @@ function logRate(){
   ST.logs.forEach(g=>LOGF.forEach(f=>{ if((g[f.k]||'').trim()) ok++; }));
   return { ok, need, pct: Math.round(ok/need*100) };
 }
+function paintLog(){
+  const r=logRate();
+  $('#lgBar').style.width=r.pct+'%';
+  $('#lgTx').textContent=ST.logs.length+'건 · 칸 '+r.need+'개 중 '+r.ok+'개 채움';
+}
 function renderLog(v){
   const r = logRate();
   v.appendChild(el('<div class="card"><h3>AI 활용 로그 (누적)</h3>'
     + '<div class="muted">문제를 만날 때마다 한 건씩 씁니다. 12차시 ‘AI 활용 과정’ 슬라이드와 '
     + '15차시 포트폴리오가 <b>이 기록에서 나옵니다.</b> 목표 '+LOG_TARGET+'건 · 한 건에 5칸.</div>'
-    + '<div class="progress" style="margin-top:9px"><i style="width:'+r.pct+'%"></i></div>'
-    + '<div class="muted">'+ST.logs.length+'건 작성 · 칸 '+r.need+'개 중 '+r.ok+'개 채움</div>'
+    + '<div class="progress" style="margin-top:9px"><i id="lgBar" style="width:'+r.pct+'%"></i></div>'
+    + '<div class="muted" id="lgTx">'+ST.logs.length+'건 · 칸 '+r.need+'개 중 '+r.ok+'개 채움</div>'
     + '<div class="row" style="margin-top:10px">'
       + '<button class="btn btn-primary" id="addLog">＋ 로그 한 건 추가</button>'
       + '<button class="btn" onclick="window.print()">🖨 포트폴리오 인쇄</button></div>'
@@ -943,7 +993,7 @@ function renderLog(v){
     LOGF.forEach(f=>{
       const w = el('<label class="fld"><span>'+esc(f.t)+'</span><textarea placeholder="'+esc(f.ph)+'">'
         + esc(g[f.k]||'') + '</textarea></label>');
-      w.querySelector('textarea').oninput = e=>{ g[f.k]=e.target.value; save(); };
+      w.querySelector('textarea').oninput = e=>{ g[f.k]=e.target.value; save(); paintLog(); };
       box.appendChild(w);
     });
     v.appendChild(box);
@@ -975,7 +1025,8 @@ function mountLogSubmit(){
 }
 
 /* ── 5) 발표 상호평가 ── */
-let peerCur = null;
+let peerCur = ST.peerDraft || null;
+function savePeer(){ ST.peerDraft=peerCur; save(); }
 function renderPeer(v){
   if(!peerCur) peerCur = { team:'', sc:{}, good:'', adv:'' };
   v.appendChild(el('<div class="card"><h3>발표 상호평가 (동료 평가표)</h3>'
@@ -983,7 +1034,7 @@ function renderPeer(v){
     + '다음 팀은 새로 적습니다. 점수만 매기지 말고 좋은 점과 제안을 반드시 한 줄씩 남깁니다.</div></div>'));
 
   const c = el('<div class="card"></div>');
-  c.appendChild(fld('발표한 팀 이름','text', peerCur.team, v2=>{ peerCur.team=v2; paintPeer(); }));
+  c.appendChild(fld('발표한 팀 이름','text', peerCur.team, v2=>{ peerCur.team=v2; savePeer(); paintPeer(); }));
   v.appendChild(c);
 
   PEER.forEach(p=>{
@@ -992,7 +1043,7 @@ function renderPeer(v){
     const rt = el('<div class="rate"></div>');
     PEER_LV.forEach((lv,i)=>{
       const b = el('<button'+(peerCur.sc[p.id]===i+1?' class="on"':'')+'>'+lv+'</button>');
-      b.onclick = ()=>{ peerCur.sc[p.id]=i+1; render('peer'); };
+      b.onclick = ()=>{ peerCur.sc[p.id]=i+1; savePeer(); render('peer'); };
       rt.appendChild(b);
     });
     box.appendChild(rt);
@@ -1001,9 +1052,9 @@ function renderPeer(v){
 
   const t = el('<div class="card"></div>');
   const g1 = el('<label class="fld"><span>좋았던 점 (한 가지)</span><textarea>'+esc(peerCur.good)+'</textarea></label>');
-  g1.querySelector('textarea').oninput = e=>{ peerCur.good=e.target.value; paintPeer(); };
+  g1.querySelector('textarea').oninput = e=>{ peerCur.good=e.target.value; savePeer(); paintPeer(); };
   const g2 = el('<label class="fld"><span>질문 또는 조언 (한 가지)</span><textarea>'+esc(peerCur.adv)+'</textarea></label>');
-  g2.querySelector('textarea').oninput = e=>{ peerCur.adv=e.target.value; paintPeer(); };
+  g2.querySelector('textarea').oninput = e=>{ peerCur.adv=e.target.value; savePeer(); paintPeer(); };
   t.appendChild(g1); t.appendChild(g2);
   v.appendChild(t);
 
@@ -1016,9 +1067,9 @@ function renderPeer(v){
   sbox.querySelector('#peerNext').onclick = ()=>{
     const nm = (peerCur.team||'').trim();
     if(!nm){ alert('발표한 팀 이름을 먼저 적어 주세요.'); return; }
-    if(!confirm('‘'+nm+'’ 평가를 마치고 화면을 비울까요? (제출은 위 버튼으로 따로 해야 선생님께 갑니다)')) return;
+    if(!confirm('‘'+nm+'’ 평가 내용을 지우고 다음 팀으로 갈까요? 이름과 날짜만 남습니다. 교사 제출은 먼저 위 버튼으로 따로 해 주세요.')) return;
     ST.peers.unshift({ date:today(), team:nm });
-    ST.peers = ST.peers.slice(0,20); save();
+    ST.peers = ST.peers.slice(0,20); delete ST.peerDraft; save();
     peerCur = { team:'', sc:{}, good:'', adv:'' };
     render('peer');
   };
@@ -1078,19 +1129,17 @@ function renderScore(v){
     + '결과보다 <b>과정 중심</b> 평가 — 완성도가 낮아도 과정 기록이 충실하면 부분 점수를 인정합니다.'
     + '</td></tr></table></div></div>'));
 
-  const c = el('<div class="card"><h3>채점표 (교사용)</h3>'
-    + '<div class="muted">이 기기에만 저장됩니다. 인쇄해서 쓰거나 화면 그대로 보여 줘도 됩니다.</div></div>');
+  const c = el('<div class="card scorecard"><h3>채점표 (교사용)</h3>'
+    + '<div class="muted">이 기기에만 저장됩니다. 각 영역의 배점 안에서 입력하세요. 빈칸은 합계에 포함하지 않습니다.</div></div>');
   SCORE.forEach((s,i)=>{
     const w = el('<label class="fld"><span>'+esc(s.area)+' (0~'+s.pt+'점)</span>'
-      + '<input type="number" min="0" max="'+s.pt+'" value="'+(ST.teacher['t'+i]==null?'':ST.teacher['t'+i])+'"></label>');
+      + '<input type="number" step="any" min="0" max="'+s.pt+'" value="'+esc(ST.teacher['t'+i])+'"></label>');
     w.querySelector('input').oninput = e=>{
-      let n = parseInt(e.target.value,10);
-      if(isNaN(n)) { delete ST.teacher['t'+i]; }
-      else {
-        n = Math.max(0, Math.min(s.pt, n));
-        ST.teacher['t'+i] = n;
-        if(String(n) !== e.target.value) e.target.value = n;   /* 배점을 넘겨 적으면 화면도 함께 되돌린다 */
-      }
+      const input=e.target;
+      const valid=input.validity.valid;
+      input.setAttribute('aria-invalid',String(!valid));
+      if(!valid || input.value==='') delete ST.teacher['t'+i];
+      else ST.teacher['t'+i]=input.valueAsNumber;
       save(); paintTotal();
     };
     c.appendChild(w);
@@ -1111,7 +1160,11 @@ function renderScore(v){
 function paintTotal(){
   const t = SCORE.reduce((n,s,i)=>n + (ST.teacher['t'+i]||0), 0);
   const e = document.getElementById('tot');
-  if(e) e.textContent = t;
+  if(e){
+    const invalid=document.querySelector('.scorecard input[aria-invalid="true"]');
+    const filled=SCORE.filter((s,i)=>Number.isFinite(ST.teacher['t'+i])).length;
+    e.textContent=invalid?'배점 범위를 확인하세요':(filled===SCORE.length?'':'입력 '+filled+'/'+SCORE.length+'개 · ')+Number(t.toFixed(10));
+  }
 }
 
 /* ── 계급 배지 (오른쪽 아래, 소리 단추 위로 쌓임) ── */
@@ -1183,28 +1236,6 @@ else setTimeout(paintBadge, 300);
       alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
     }
     var ALL = window.LESSON, LF = window.LESSFIG || {}, units = [];
-  /* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 빈칸을 다 열 때까지 흐림 */
-  const norm = x => String(x).replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/[\s·,()\[\]~\-–—→\/:.「」]+/g,'');
-  const leak = (txt, pts) => {
-    const T = norm(txt), re = /\{\{([^}]+)\}\}/g, all = (pts||[]).join(' '); let m;
-    while((m = re.exec(all))){ const A = norm(m[1]); if(A && T.indexOf(A) >= 0) return true; }
-    return false;
-  };
-  const QLOCK = w => '<span class="gi-qlock">🔒 빈칸을 다 열면 '+w+'가 보여요</span>';
-  const VW = x => '<span class="gi-veil">'+x+'</span>';
-  window.LESSON.forEach(s => {
-    if(s._qv) return; s._qv = 1;
-    const lk = t => t != null && t !== '' && leak(t, s.pts);
-    if(s.cap && leak(s.cap, s.pts)) s.cap = VW(s.cap);
-    if(s.svg && leak(s.svg, s.pts)) s.svg = '<div class="gi-vw"><div class="gi-veil">'+s.svg+'</div></div>';
-    if(lk(s.ask)) s.ask = QLOCK('발문') + VW(s.ask);
-    if(s.ansq && (lk(s.ansq) || (s.anso||[]).some(lk) || lk(s.anse))){
-      s.ansq = QLOCK('퀴즈') + VW(s.ansq);
-      s.anso = (s.anso||[]).map(VW);
-      if(s.anse) s.anse = VW(s.anse);
-    } else if(!s.ansq && lk(s.anse)) s.anse = VW(s.anse);
-  });
-  const veilFig = (h, s) => (h && leak(h, s.pts)) ? '<div class="gi-vw"><div class="gi-veil">'+h+'</div></div>' : h;
     ALL.forEach(function(s){ if(units.indexOf(s.u)<0) units.push(s.u); });
     var menu = units.map(function(u){
       var list = ALL.filter(function(s){ return s.u===u; });
@@ -1219,10 +1250,9 @@ else setTimeout(paintBadge, 300);
                 run:{ kind:'blank' } });
     BoardPro.open({
       title:'📽️ 캡스톤 디자인 · 수업 슬라이드',
-      sub:'그림을 보며 설명하고 같이 복습하자를 엽니다. 짝 실습이 끝나면 단원별 형성평가를 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
-          '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+      sub:'그림을 보며 설명하고 같이 복습하자를 엽니다. 짝 실습이 끝나면 단원별 형성평가를 엽니다. 화면 어디든 바로 판서됩니다.',
       menu: menu,
-      fig: function(s){ return veilFig((s.fig && LF[s.fig]) ? LF[s.fig]() : '', s); }
+      fig: function(s){ return (s.fig && LF[s.fig]) ? LF[s.fig]() : ''; }
     });
   };
 })();
